@@ -1,0 +1,62 @@
+@media (prefers-reduced-motion: no-preference) {
+  #education .editorial-row {
+    --print-start: 400ms;
+    position: relative;
+    border-bottom-color: transparent;
+  }
+  #education .editorial-row + .editorial-row {
+    --print-start: 1500ms;
+  }
+  #education .editorial-row::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--rule);
+    transform-origin: left;
+    animation: timeline-rule 500ms ease-out calc(var(--print-start) + 800ms) backwards;
+  }
+  #education h4 {
+    width: fit-content;
+    animation: degree-print 800ms linear var(--print-start) backwards;
+  }
+  #education h3,
+  #education p {
+    animation: page-in 540ms ease-out calc(var(--print-start) + 400ms) backwards;
+  }
+  #education .meta {
+    animation-delay: calc(var(--print-start) + 560ms);
+  }
+  @supports (mask-image: linear-gradient(black, transparent)) {
+    /* Clip the grain just ahead of the solid ink so the rest stays blank. */
+    #education h4 {
+      mask-image: linear-gradient(to right, black 42%, transparent 56%), var(--grain), var(--grain);
+      mask-size:
+        240% 100%,
+        auto,
+        auto;
+      mask-repeat: no-repeat, repeat, repeat;
+    }
+  }
+}
+@keyframes degree-print {
+  from {
+    clip-path: inset(-4px 100% -4px -4px);
+    mask-position:
+      100% 0,
+      0 0,
+      0 0;
+    text-shadow: 0 0 1px currentColor;
+  }
+  75% {
+    text-shadow: 0 0 1px currentColor;
+  }
+  to {
+    clip-path: inset(-4px -40% -4px -4px);
+    mask-position:
+      0 0,
+      0 0,
+      0 0;
+    text-shadow: 0 0 0 transparent;
+  }
+}

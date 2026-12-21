@@ -1,0 +1,17 @@
+import '@fontsource/barlow-condensed/800.css'
+import '@fontsource-variable/dm-sans'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import './styles/global.css'
+import './styles/navigation.css'
+import './styles/home.css'
+import './styles/animations.css'
+import './styles/editorial.css'
+import './styles/experience.css'
+import './styles/education.css'
+import './styles/languages.css'
+import './styles/contact.css'
+import './styles/interests.css'
+import './styles/projects.css'
+
+createRoot(document.getElementById('root')!).render(<App />)

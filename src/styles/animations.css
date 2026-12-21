@@ -1,0 +1,217 @@
+.start-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: #f0f0ed;
+  background: #091956 var(--grain);
+}
+.start-controls {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.start-controls button {
+  background: transparent;
+  text-transform: uppercase;
+}
+.start-controls button:focus-visible {
+  outline-color: currentColor;
+}
+.start-languages {
+  display: flex;
+  gap: 12px;
+}
+.start-languages button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  color: #b3bde0;
+}
+.start-languages button + button::before {
+  content: '/';
+  position: absolute;
+  left: -10px;
+  color: #8996c2;
+  pointer-events: none;
+}
+.start-languages button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  color: #fff;
+}
+.start-languages button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.sound-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border: 0;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.sound-switch span:last-child {
+  width: 3ch;
+  text-align: left;
+}
+.sound-track {
+  width: 42px;
+  padding: 3px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.sound-track::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.sound-switch[aria-checked='true'] .sound-track {
+  background: #f0f0ed;
+}
+.sound-switch[aria-checked='true'] .sound-track::before {
+  transform: translateX(20px);
+  background: #091956;
+}
+.start-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  width: min(78vw, 17rem);
+  padding: 0.4em;
+  border: 1px solid currentColor;
+  font: 800 clamp(2rem, 6vw, 3.2rem)/1.15 var(--display);
+  letter-spacing: 0.03em;
+}
+.start-button:lang(ja) {
+  font-family: var(--body);
+  font-size: min(11vw, 6vw + 0.75rem, 2.5rem);
+  min-height: calc(clamp(2rem, 6vw, 3.2rem) * 1.95 + 2px);
+  gap: 0.35em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.start-button span {
+  font: 400 0.43em/1 var(--body);
+}
+.start-controls .start-button:hover {
+  background: #f0f0ed;
+  color: #091956;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sound-track::before {
+    transition: transform 180ms ease;
+  }
+  .start-button {
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+}
+.welcome,
+.foil {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+.welcome {
+  pointer-events: auto;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #f0f0ed;
+  background: #091956 var(--grain);
+  animation: reveal-site 800ms calc(var(--intro-duration) - 800ms) ease-in-out both;
+}
+.welcome strong {
+  display: block;
+  font: 800 17vw/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  transform: skewX(-8deg) scaleX(1.13);
+  animation: ink-in 900ms 100ms both;
+}
+.welcome:lang(es) strong {
+  font-size: 14vw;
+}
+.welcome:lang(ja) strong {
+  font-size: 14vw;
+}
+.welcome span {
+  display: block;
+  margin: clamp(12px, 2vw, 32px) auto 0;
+  max-width: 90vw;
+  font: 600 clamp(1.1rem, 2vw, 2rem)/1.4 var(--body);
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+  animation: ink-in 750ms 520ms both;
+}
+.welcome span + span {
+  margin-top: 6px;
+  font-size: clamp(0.95rem, 1.3vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  animation-delay: 950ms;
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes reveal-site {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome,
+  .foil {
+    display: none;
+  }
+}
+.cursor-shadow {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 20;
+  pointer-events: none;
+  width: clamp(35px, 3.5vw, 52.5px);
+  will-change: transform;
+  aspect-ratio: 1;
+  opacity: 0;
+  transition: opacity 720ms ease-out;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  mask-image: radial-gradient(circle closest-side, black 5%, #0009 42%, transparent);
+}
+.cursor-shadow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  mask-image: var(--grain), var(--grain), var(--grain);
+}
+.cursor-shadow.visible {
+  opacity: 1;
+  transition-duration: 0s;
+}
+:root[data-theme='dark'] .cursor-shadow {
+  background: rgb(240 240 237 / 4%);
+}

@@ -1,0 +1,71 @@
+.language-block dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 4vw, 60px);
+  margin-top: clamp(32px, 7dvh, 76px);
+}
+.language-block dt {
+  font-size: clamp(1.45rem, 3.7vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.decoding {
+  position: relative;
+}
+.decode-source {
+  opacity: 0;
+}
+.decode-display {
+  position: absolute;
+  inset: 0 auto auto 0;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: clip;
+  padding-bottom: 0.15em;
+}
+.language-block dd {
+  color: var(--secondary);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+.language-block dd::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--rule);
+  margin-block: 16px;
+  transform-origin: left;
+}
+.language-block dd strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .language-block dd::before {
+    animation: timeline-rule 850ms ease-out 180ms backwards;
+  }
+  .language-block dl div:nth-child(2) dd::before {
+    animation-delay: 400ms;
+  }
+  .language-block dl div:nth-child(3) dd::before {
+    animation-delay: 620ms;
+  }
+}
+@media (max-width: 650px) {
+  .language-block dl {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .language-block dt {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+  .language-block dd::before {
+    margin-block: 8px;
+  }
+  .language-block dd strong {
+    display: inline;
+    margin-left: 0.6em;
+  }
+}

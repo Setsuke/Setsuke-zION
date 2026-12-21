@@ -1,0 +1,101 @@
+.timeline-entry {
+  position: relative;
+  padding-left: clamp(26px, 4vw, 58px);
+  border-bottom: 0;
+}
+.timeline-entry::before,
+.timeline-entry::after {
+  content: '';
+  position: absolute;
+  inset-inline: 7px 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+}
+.timeline-entry::before {
+  top: 0;
+}
+.timeline-entry::after {
+  bottom: 0;
+}
+.timeline-track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+  z-index: 1;
+}
+.timeline-track svg {
+  display: block;
+  overflow: visible;
+}
+.timeline-entry:not(:last-child) :is(.timeline-track circle:last-child),
+.timeline-entry:not(:last-child)::after {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-entry::before {
+    animation: timeline-rule 800ms ease-out 550ms backwards;
+  }
+  .timeline-entry::after {
+    animation: timeline-rule 380ms ease-out 2300ms backwards;
+  }
+  .timeline-track circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: timeline-node 400ms cubic-bezier(0.2, 0.8, 0.3, 1.4) 400ms backwards;
+  }
+  .timeline-track circle:last-child {
+    animation-delay: 2220ms;
+  }
+  .timeline-track line {
+    stroke-dasharray: 1;
+    animation: timeline-stroke 800ms ease-in-out 600ms backwards;
+  }
+  .timeline-track::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 18px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+    background: var(--ink) var(--grain);
+    mask-image: radial-gradient(ellipse closest-side, black, transparent);
+    animation: timeline-ink 800ms ease-in-out 600ms both;
+  }
+  .timeline-company {
+    animation: page-in 650ms ease-out 800ms backwards;
+  }
+  .timeline-entry h4 {
+    animation: page-in 580ms ease-out 1s backwards;
+  }
+  .timeline-entry li {
+    animation: page-in 400ms ease-out calc(1300ms + var(--order) * 150ms) backwards;
+  }
+}
+@keyframes timeline-node {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes timeline-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes timeline-ink {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.75;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}

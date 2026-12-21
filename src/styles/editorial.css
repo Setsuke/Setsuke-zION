@@ -1,0 +1,49 @@
+.editorial-row {
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+  gap: 12px 40px;
+  padding-block: 25px;
+}
+.editorial-row:first-of-type {
+  margin-top: 20px;
+}
+.editorial-row h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.editorial-row h4 {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.editorial-row .meta {
+  margin-top: 8px;
+}
+.editorial-row ul {
+  margin: 12px 0 0;
+  padding-inline-start: 1.2em;
+}
+.editorial-row li + li {
+  margin-top: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(#experience, #education) .section-title {
+    animation: page-in 480ms ease-out backwards;
+  }
+  :is(#experience, #education) .section-title::after {
+    transform-origin: left;
+    animation: timeline-rule 500ms ease-out backwards;
+  }
+}
+@keyframes timeline-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 650px) {
+  .editorial-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
