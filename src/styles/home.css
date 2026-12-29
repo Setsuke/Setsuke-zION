@@ -36,6 +36,17 @@
   margin-top: 27px;
   font-weight: 750;
 }
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.hero-links a:hover {
+  text-decoration: underline;
+}
 .hero-art {
   position: relative;
   width: min(100%, 62dvh);

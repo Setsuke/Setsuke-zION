@@ -14,7 +14,7 @@ export const es = {
   role: 'Ingeniero de software',
   intro:
     'Soy ingeniero de software peruano y me interesa el desarrollo full stack. Disfruto aprender nuevas tecnologías poniéndolas en práctica en mis proyectos.',
-  cv: 'Descargar CV',
+  cv: 'Descargar CV (inglés)',
   skip: 'Ir al contenido',
   theme: 'Modo oscuro',
   language: 'Idioma',

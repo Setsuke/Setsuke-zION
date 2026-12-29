@@ -2,7 +2,7 @@ export const profile = {
   email: 'salvarosales@proton.me',
   github: 'https://github.com/Setsuke',
   linkedin: 'https://www.linkedin.com/in/sergio-alva-rosales/',
-  cv: '',
+  cv: `${import.meta.env.BASE_URL}CV_SergioAlva.pdf`,
 }
 
 export const education = {
